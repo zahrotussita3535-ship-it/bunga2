@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunga Spesial Buat Kamu</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #ffeef2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .flower-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        
+        .stem {
+            width: 8px;
+            height: 150px;
+            background: linear-gradient(to bottom, #5a9e32, #3b6e1a);
+            border-radius: 4px;
+            position: absolute;
+            top: 140px;
+            z-index: 1;
+        }
+
+        
+        .leaf {
+            width: 40px;
+            height: 25px;
+            background: #5a9e32;
+            border-radius: 0 25px 0 25px;
+            position: absolute;
+            top: 200px;
+            left: -35px;
+            transform: rotate(-15deg);
+            z-index: 1;
+        }
+
+        .leaf.right {
+            border-radius: 25px 0 25px 0;
+            left: 5px;
+            transform: rotate(15deg);
+        }
+
+        
+        .flower {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        
+        .petal {
+            position: absolute;
+            width: 70px;
+            height: 130px;
+            background: linear-gradient(to top, #ff758c, #ff7eb3);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            transform-origin: bottom center;
+            bottom: 150px;
+            transition: transform 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 1s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transform: scale(0) rotate(var(--i));
+        }
+
+        
+        .flower.bloom .petal {
+            transform: scale(1) rotate(var(--i)) translateY(-20px);
+        }
+
+        .center-core {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            background-color: #f7d070;
+            border-radius: 50%;
+            z-index: 10;
+            border: 5px solid #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: scale(0);
+            transition: transform 1s 0.5s ease;
+        }
+
+        .flower.bloom .center-core {
+            transform: scale(1);
+        }
+
+        .center-core img {
+            width: 100%;
+            height: 1
